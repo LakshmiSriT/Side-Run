@@ -1,0 +1,6 @@
+{
+  "name": "EXI — Experience Intelligence",
+  "description": "Autonomous digital customer experience benchmarking platform deploying AI synthetic customers to run standardized missions across public retail websites and measure friction.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
