@@ -1,6 +1,6 @@
 {
-  "name": "EXI — Experience Intelligence",
-  "description": "Autonomous digital customer experience benchmarking platform deploying AI synthetic customers to run standardized missions across public retail websites and measure friction.",
+  "name": "Tractor Supply — Experience Intelligence",
+  "description": "Demo experience benchmarking prototype configured for Tractor Supply Co. Farm, ranch, livestock, pet, workwear, equipment, and local fulfillment journeys. Dashboard figures are illustrative until replaced with measured data.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
