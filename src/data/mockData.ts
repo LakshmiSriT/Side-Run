@@ -914,6 +914,17 @@ export const INSIGHTS_LIST: AIInsightItem[] = [
 // Preset Company Profiles for Company Selector
 export const PRESET_COMPANIES: CompanyProfile[] = [
   {
+    id: 'tractor-supply',
+    name: 'Tractor Supply Co.',
+    domain: 'tractorsupply.com',
+    vertical: 'Farm, Ranch & Rural Lifestyle Retail',
+    score: 78,
+    industryBenchmarkScore: 80,
+    primaryCompetitors: ['Rural King', 'Lowe\'s', 'Home Depot', 'Walmart'],
+    description: 'Farm, ranch, livestock, pet, workwear, and outdoor living products with local store pickup.',
+    badgeColor: 'bg-emerald-700'
+  },
+  {
     id: 'sephora',
     name: 'Sephora',
     domain: 'sephora.com',
@@ -1366,6 +1377,30 @@ export function getCompanyMissionConfig(company?: CompanyProfile): CompanyMissio
   const isLuxury = /luxury|department|nordstrom|saks|bloomingdale/i.test(combined);
   const isMass = /general merchandise|target|walmart|costco|mass/i.test(combined);
 
+  if (/tractor supply|farm, ranch|rural lifestyle/i.test(combined)) {
+    return {
+      defaultTitle: 'Same-Day Pickup: 50 lb Layer Pellets Under $25',
+      defaultPrompt: 'Find a 50 lb layer chicken feed under $25 available for same-day pickup at the nearest Tractor Supply store.',
+      placeholder: `e.g. Find layer feed, fencing supplies, animal health products, or a portable generator for local pickup at ${compName}`,
+      category: 'Availability',
+      maxPrice: 25,
+      productPrice: 19.99,
+      presetTemplates: [
+        { title: 'Find a specific product', category: 'Search & Discovery', prompt: 'Locate a 50 lb bag of layer chicken feed and confirm protein content, available sizes, and product details.' },
+        { title: 'Find something available for pickup today', category: 'Availability', prompt: 'Find a 50 lb layer chicken feed under $25 available for same-day pickup at the nearest store.' },
+        { title: 'Find lowest-priced suitable product', category: 'Pricing', prompt: 'Compare cost per pound for layer feed options and identify the best value including current offers.' },
+        { title: 'Compare two products', category: 'Product Evaluation', prompt: 'Compare two 50 lb layer feed products on protein, ingredients, price, and customer ratings.' },
+        { title: 'Determine fastest fulfillment option', category: 'Fulfillment', prompt: 'Compare same-day store pickup and delivery timing for a portable generator in stock nearby.' },
+        { title: 'Check local inventory', category: 'Availability', prompt: 'Find fencing supplies for a small livestock enclosure and verify local store stock and pickup readiness.' }
+      ],
+      sampleQuestions: [
+        'How easy is it to confirm local inventory for bulky feed and fencing products?',
+        'How do Rural King and Tractor Supply compare on same-day pickup?',
+        'Where does product information help customers choose animal health supplies?',
+        'How clearly are delivery limits and pickup options shown for large equipment?'
+      ]
+    };
+  }
   if (isBeauty) {
     return {
       defaultTitle: 'Store Pickup: The Ordinary Hyaluronic Acid 2% + B5 ($9.90)',
