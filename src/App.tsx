@@ -47,8 +47,8 @@ import { resolveProductDetails } from './data/productCatalog';
 export default function App() {
   const [currentTab, setCurrentTab] = useState<NavigationTab>('overview');
   
-  // Default company is Sephora
-  const sephoraDefault = mockPresetCompanies.find(c => c.id === 'sephora') || mockPresetCompanies[0];
+  // Default company is Tractor Supply Co.
+  const tractorSupplyDefault = mockPresetCompanies.find(c => c.id === 'tractor-supply') || mockPresetCompanies[0];
 
   const [companiesList, setCompaniesList] = useState<CompanyProfile[]>(() => {
     try {
@@ -56,11 +56,11 @@ export default function App() {
       if (savedList) {
         const parsed = JSON.parse(savedList);
         if (Array.isArray(parsed) && parsed.length > 0) {
-          const otherSaved = parsed.filter(c => c.id !== sephoraDefault.id && c.id !== 'acme-retail');
+          const otherSaved = parsed.filter(c => c.id !== tractorSupplyDefault.id && c.id !== 'acme-retail');
           return [
-            sephoraDefault,
+            tractorSupplyDefault,
             ...otherSaved,
-            ...mockPresetCompanies.filter(p => p.id !== sephoraDefault.id && !otherSaved.some(c => c.id === p.id))
+            ...mockPresetCompanies.filter(p => p.id !== tractorSupplyDefault.id && !otherSaved.some(c => c.id === p.id))
           ];
         }
       }
@@ -75,16 +75,16 @@ export default function App() {
       const savedCompany = localStorage.getItem('siderun_user_default_company');
       if (savedCompany) {
         const parsed = JSON.parse(savedCompany);
-        // If it was the legacy default (acme-retail), replace with Sephora
-        if (parsed && parsed.name && parsed.id !== 'acme-retail') {
+        // Keep an existing company preference, including legacy saved profiles.
+        if (parsed && parsed.name) {
           return parsed;
         }
       }
-      localStorage.setItem('siderun_user_default_company', JSON.stringify(sephoraDefault));
+      localStorage.setItem('siderun_user_default_company', JSON.stringify(tractorSupplyDefault));
     } catch {
       // ignore
     }
-    return sephoraDefault;
+    return tractorSupplyDefault;
   });
   
   // Date range filter state (defaults to Last 7 Days)
@@ -143,16 +143,16 @@ export default function App() {
   }, []);
 
   const [selectedPainTheme, setSelectedPainTheme] = useState<CustomerPainTheme | null>(() => {
-    const dataset = generateCustomerSignalsForCompany(sephoraDefault);
+    const dataset = generateCustomerSignalsForCompany(tractorSupplyDefault);
     return dataset.themes[0] || null;
   });
   
   // Selected items & dynamic mission data
-  const [missionsList, setMissionsList] = useState<Mission[]>(() => generateMissionsForCompany(sephoraDefault));
-  const [activeMission, setActiveMission] = useState<Mission>(() => generateMissionsForCompany(sephoraDefault)[0]);
+  const [missionsList, setMissionsList] = useState<Mission[]>(() => generateMissionsForCompany(tractorSupplyDefault));
+  const [activeMission, setActiveMission] = useState<Mission>(() => generateMissionsForCompany(tractorSupplyDefault)[0]);
   const [selectedGap, setSelectedGap] = useState<ExperienceGap>(mockExperienceGaps[0]);
   const [gapsData, setGapsData] = useState<ExperienceGap[]>(mockExperienceGaps);
-  const [lanesData, setLanesData] = useState<CompetitorLane[]>(() => generateLanesForCompany(sephoraDefault));
+  const [lanesData, setLanesData] = useState<CompetitorLane[]>(() => generateLanesForCompany(tractorSupplyDefault));
   const [selectedLane, setSelectedLane] = useState<CompetitorLane>(() => lanesData[0]);
   const [aiInsightData, setAiInsightData] = useState<AIInsightItem>(mockAIInsight);
   const [comparisonDetails, setComparisonDetails] = useState<any>(null);
