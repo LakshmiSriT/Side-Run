@@ -108,20 +108,20 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                 Executive Impact & Opportunity
               </span>
               <span className="text-xs text-slate-400 font-medium">
-                Continuous Autonomous Benchmarking
+                Prototype · Illustrative Data
               </span>
             </div>
             <h2 className="text-lg font-bold text-white tracking-tight mt-1">
-              Executive Brief: Measured Friction on {currentCompany?.name || 'Your Storefront'}
+              Executive Brief: Prototype Experience Review for {currentCompany?.name || 'Your Storefront'}
             </h2>
             <p className="text-xs text-slate-300 leading-relaxed">
-              AI mystery shoppers ran {missionsRun.toLocaleString()} simulated checkout journeys against direct competitors ({currentCompany?.primaryCompetitors?.join(', ') || 'Market Leaders'}).
+              Illustrative dashboard data shows {missionsRun.toLocaleString()} simulated customer journeys for prototype review against ({currentCompany?.primaryCompetitors?.join(', ') || 'Market Leaders'}).
             </p>
           </div>
 
           {/* Revenue at Risk Cards */}
           <div className="flex flex-wrap sm:flex-nowrap items-center gap-3 shrink-0">
-            {/* Est. Annual Leakage Card */}
+            {/* Illustrative Revenue Model Card */}
             <div 
               onClick={() => setShowRecoveryModal(true)}
               className="bg-white/5 hover:bg-white/10 border border-white/10 hover:border-rose-500/40 rounded-xl p-3.5 min-w-[170px] backdrop-blur-xs transition-all cursor-pointer group"
@@ -134,9 +134,9 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                 </span>
                 <HelpCircle className="w-3.5 h-3.5 text-rose-400/70 group-hover:text-rose-300 transition-colors" />
               </div>
-              <div className="text-2xl font-black text-rose-400">$1.85M</div>
+              <div className="text-2xl font-black text-rose-400">Demo</div>
               <div className="text-[10px] text-slate-400 mt-0.5 flex items-center justify-between">
-                <span>Across 3 critical gaps</span>
+                <span>Example only · not measured</span>
                 <span className="text-[9px] text-rose-300 group-hover:underline">Methodology</span>
               </div>
             </div>
